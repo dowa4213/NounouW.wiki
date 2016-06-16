@@ -36,7 +36,7 @@ SetOptions[ ReinstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\jav
 
 Download the following packages from github. The recommended way is to clone the packages using ```git clone``` or a graphical interface, so that you can update them easily in the future. The necessary packages are:
 
-- [NounouW](http://github.com/ktakagaki/NounouW): main package
+- [NounouW](http://github.com/ktakagaki/NounouW): main package. This also includes a recent copy of *.jar files and dependencies for the ```[nounou](https://github.com/ktakagaki/nounou)``` Java adapter. 
 - [HokahokaW](http://github.com/ktakagaki/HokahokaW): utility package which provides several file-related and graphic functions which are missing from Mathematica
 - [ffmpeg-mathematica](http://github.com/ktakagaki/ffmpeg-mathematica): uses ffmpeg to provide better video I/O for Mathematica (faster, more different file formats available). This package should be integrated into HokahokaW at some point.
 
