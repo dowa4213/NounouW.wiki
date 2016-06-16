@@ -13,7 +13,8 @@ In[1]:= ShowJavaConsole[]
 Out[1]= JLink`Objects`vm1`JavaObject16307552669138945
 `````
 
-The resulting J/Link Java Console window should show something like:
+The resulting J/Link Java Console window should show something like the following:
+
 (here, I have already set JVM to version 8 (i.e. ```Java version 1.8.0_91```, using the following instructions).
 `````
 J/Link version 4.9.1
@@ -50,9 +51,12 @@ AppendTo[$Path,"C:\\prog\\_w\\FFmpeg"];
 These directories should point to the Git root directory as follows:
 (note the backslash escape character ```"\\"```. The package file ```NounouW.m``` will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\NounouW.m```).
 
+![](images/NounouWInstallationDirectory.png)
 
 ## Check installation
 You can check that installation was successful by opening a new notebook and evaluating the following:
+
+![](images/TestNounouWInstallation.png)
 
 
 You can check the installation by running the standard ```toString``` function off of the ```NounouW``` accessor static object, which is loaded as ```NN```:
