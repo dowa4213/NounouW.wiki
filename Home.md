@@ -1,3 +1,3 @@
 Welcome to the NounouW wiki!
 
-* Installing NounouW
+* [Installing NounouW](https://github.com/ktakagaki/NounouW/wiki/Install)
