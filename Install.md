@@ -32,7 +32,7 @@ SetOptions[ InstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.
 SetOptions[ ReinstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.exe"];
 `````
 
- ## Download necessary packages from Github
+## Download necessary packages from Github
 
 Download the following packages from github. The recommended way is to clone the packages using ```git clone``` or a graphical interface, so that you can update them easily in the future. The necessary packages are:
 
