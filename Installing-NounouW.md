@@ -36,7 +36,7 @@ It seems that some issues with "init.m" paths may cause the Mathematica JRE to r
 This probably isn't the recommended method, and it will probably need to be redone with all major version updates, but that may be an easier way if you are having problems.
 
 
-# Download/install other necessary packages from Github
+# Download necessary packages from Github
 Download the following packages from github. The recommended way is to clone the packages using ```git clone``` or a graphical interface, so that you can update them easily in the future. The necessary packages are:
 
 - [NounouW](http://github.com/ktakagaki/NounouW): main package. This also includes a recent copy of *.jar files and dependencies for the ```[nounou](https://github.com/ktakagaki/nounou)``` Java adapter.
@@ -64,13 +64,13 @@ AppendTo[$Path,"C:\\prog\\_w\\FFmpeg"];
 
 ![](images/NounouWInstallationDirectory.png)
 
-# Install package
+# Install necessary packages
 
-Choose File-Install to install the three applications and register them in the documentation center.
+Choose File-Install to install all three applications on your Mathematica installation, and to register them in the documentation center.
 
 ![](images/InstallMenuCommand.png)
 
-The following dialog should appear, choose "Application" for type of item, and select the source as the directory from the dropdown. Be sure to choose the internal NounouW directory, which is nested in the git root directory. This is important because Mathematica will try to find either ```NounouW.m``` or ```NounouW/Kernel/init.m``` within its path.
+The following dialog should appear. Choose "Application" for type of item, and select the source as the directory from the dropdown. Be sure to choose the internal NounouW directory, which is nested in the git root directory. This is important because Mathematica will try to find either ```NounouW.m``` or ```NounouW/Kernel/init.m``` within its path.
 
 ![](images/InstallWindow.png)
 
