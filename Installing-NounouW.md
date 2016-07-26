@@ -1,6 +1,4 @@
-# Installing NounouW
-
-## Make JRE8 the default Mathematica JRE
+# Make JRE8 the default Mathematica JRE
 The backend of NounouW ([nounou](https://github.com/ktakagaki/nounou)) is written in Java/Scala. Since it is compiled against Oracle JRE8 and most modern Mathematica versions still ship with JRE7 as default, you will have to set your Mathematica installation to use a version 8 JVM, as follows.
 
 You can check your Mathematica Java version like so:
@@ -32,7 +30,7 @@ SetOptions[ InstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.
 SetOptions[ ReinstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.exe"];
 `````
 
-## Download necessary packages from Github
+# Download necessary packages from Github
 
 Download the following packages from github. The recommended way is to clone the packages using ```git clone``` or a graphical interface, so that you can update them easily in the future. The necessary packages are:
 
