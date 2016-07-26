@@ -60,7 +60,7 @@ AppendTo[$Path,"C:\\prog\\_w\\NounouW"];
 AppendTo[$Path,"C:\\prog\\_w\\FFmpeg"];
 `````
 ~~These directories should point to the Git root directory as follows:
-(note the backslash escape character ```"\\"```. The package file ```NounouW.m``` will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\NounouW.m```).~~
+(note the backslash escape character ```"\\"```. The package intialization file will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\Kernel\init.m```).~~
 
 ![](images/NounouWInstallationDirectory.png)
 
