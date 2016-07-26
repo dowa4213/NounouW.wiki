@@ -1,6 +1,4 @@
-# Installing NounouW
-
-## Make JRE8 the default Mathematica JRE
+# Make JRE8 the default Mathematica JRE
 The backend of NounouW ([nounou](https://github.com/ktakagaki/nounou)) is written in Java/Scala. Since it is compiled against Oracle JRE8 and most modern Mathematica versions still ship with JRE7 as default, you will have to set your Mathematica installation to use a version 8 JVM, as follows.
 
 You can check your Mathematica Java version like so:
@@ -13,7 +11,8 @@ In[1]:= ShowJavaConsole[]
 Out[1]= JLink`Objects`vm1`JavaObject16307552669138945
 `````
 
-The resulting J/Link Java Console window should show something like:
+The resulting J/Link Java Console window should show something like the following:
+
 (here, I have already set JVM to version 8 (i.e. ```Java version 1.8.0_91```, using the following instructions).
 `````
 J/Link version 4.9.1
@@ -31,11 +30,11 @@ SetOptions[ InstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.
 SetOptions[ ReinstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.exe"];
 `````
 
- ## Download necessary packages from Github
+# Download necessary packages from Github
 
 Download the following packages from github. The recommended way is to clone the packages using ```git clone``` or a graphical interface, so that you can update them easily in the future. The necessary packages are:
 
-- [NounouW](http://github.com/ktakagaki/NounouW): main package
+- [NounouW](http://github.com/ktakagaki/NounouW): main package. This also includes a recent copy of *.jar files and dependencies for the ```[nounou](https://github.com/ktakagaki/nounou)``` Java adapter. 
 - [HokahokaW](http://github.com/ktakagaki/HokahokaW): utility package which provides several file-related and graphic functions which are missing from Mathematica
 - [ffmpeg-mathematica](http://github.com/ktakagaki/ffmpeg-mathematica): uses ffmpeg to provide better video I/O for Mathematica (faster, more different file formats available). This package should be integrated into HokahokaW at some point.
 
@@ -50,9 +49,12 @@ AppendTo[$Path,"C:\\prog\\_w\\FFmpeg"];
 These directories should point to the Git root directory as follows:
 (note the backslash escape character ```"\\"```. The package file ```NounouW.m``` will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\NounouW.m```).
 
+![](images/NounouWInstallationDirectory.png)
 
 ## Check installation
 You can check that installation was successful by opening a new notebook and evaluating the following:
+
+![](images/TestNounouWInstallation.png)
 
 
 You can check the installation by running the standard ```toString``` function off of the ```NounouW``` accessor static object, which is loaded as ```NN```:
