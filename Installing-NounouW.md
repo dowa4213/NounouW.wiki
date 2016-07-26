@@ -30,34 +30,65 @@ SetOptions[ InstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.
 SetOptions[ ReinstallJava, CommandLine->"C:\\Program Files\\Java\\jre8\\bin\\java.exe"];
 `````
 
-# Download necessary packages from Github
+# Make JRE8 the default Mathematica JRE (Alternative)
+It seems that some issues with "init.m" paths may cause the Mathematica JRE to revert, even if it is set as in the previous section. One easier method reported by @dowa4213 is to just replace the standard JRE within the mathematica installation with a JRE8 copy. To do this, he just copied all JRE system files from ```C:\Program Files\Java\jre1.8.0_101``` to ```C:\Mathematica\SystemFiles\Java``` on his Windows-based system.
 
+This probably isn't the recommended method, and it will probably need to be redone with all major version updates, but that may be an easier way if you are having problems.
+
+
+# Download/install other necessary packages from Github
 Download the following packages from github. The recommended way is to clone the packages using ```git clone``` or a graphical interface, so that you can update them easily in the future. The necessary packages are:
 
-- [NounouW](http://github.com/ktakagaki/NounouW): main package. This also includes a recent copy of *.jar files and dependencies for the ```[nounou](https://github.com/ktakagaki/nounou)``` Java adapter. 
-- [HokahokaW](http://github.com/ktakagaki/HokahokaW): utility package which provides several file-related and graphic functions which are missing from Mathematica
-- [ffmpeg-mathematica](http://github.com/ktakagaki/ffmpeg-mathematica): uses ffmpeg to provide better video I/O for Mathematica (faster, more different file formats available). This package should be integrated into HokahokaW at some point.
+- [NounouW](http://github.com/ktakagaki/NounouW): main package. This also includes a recent copy of *.jar files and dependencies for the ```[nounou](https://github.com/ktakagaki/nounou)``` Java adapter.
 
-## Place packages on Mathematica path
-Once you clone the above packages, you need to place them on the Mathematica system path, so that they can be accessed by the Mathematica kernel. For this, you will edit [one of the ```init.m``` files](http://reference.wolfram.com/language/ref/file/init.m.html), as you did in the first section for the JVM.    
+     1. (For end users who will not make changes to the application) Clone the git repository (clone address [https://github.com/ktakagaki/NounouW.git](https://github.com/ktakagaki/NounouW.git) ), using ```git clone``` or a graphical interface. The ```master``` branch, which will show by default, is the deployment version. This is not the most cutting-edge version, but is packaged with the minimum necessary files/documentation for the application to function.
+
+     2. (For users who will make changes to the application, and may file a pull request a some point) Clone the repository (as described above in 1.), but switch to the ```dev``` branch after cloning. The ```dev``` branch contains metafiles and documentation sources which are necessary for development. This ```dev``` branch is deployed periodically to the ```master``` branch using [Wolfram Workbench](https://www.wolfram.com/products/workbench/).
+
+- [HokahokaW](http://github.com/ktakagaki/HokahokaW): utility package which provides several file-related and graphic functions which are missing from Mathematica. 
+     - Follow installation instructions [here](https://github.com/ktakagaki/HokahokaW/wiki/Installing-HokahokaW).
+
+- [ffmpeg-mathematica](http://github.com/ktakagaki/ffmpeg-mathematica): uses ffmpeg to provide better video I/O for Mathematica (faster, more different file formats available). This package should be integrated into HokahokaW at some point. (clone address [https://github.com/ktakagaki/ffmpeg-mathematica.git](https://github.com/ktakagaki/ffmpeg-mathematica.git) )
+
+# ~~Place packages on Mathematica path~~ 
+### This method is now deprecated; follow instructions in next section.
+~~Once you clone the above packages, you need to place them on the Mathematica system path, so that they can be accessed by the Mathematica kernel. For this, you will edit [one of the ```init.m``` files](http://reference.wolfram.com/language/ref/file/init.m.html), as you did in the first section for the JVM.~~    
 
 `````Mathematica
 AppendTo[$Path,"C:\\prog\\_w\\HokahokaW"];
 AppendTo[$Path,"C:\\prog\\_w\\NounouW"];
 AppendTo[$Path,"C:\\prog\\_w\\FFmpeg"];
 `````
-These directories should point to the Git root directory as follows:
-(note the backslash escape character ```"\\"```. The package file ```NounouW.m``` will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\NounouW.m```).
+~~These directories should point to the Git root directory as follows:
+(note the backslash escape character ```"\\"```. The package file ```NounouW.m``` will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\NounouW.m```).~~
 
 ![](images/NounouWInstallationDirectory.png)
 
-## Check installation
-You can check that installation was successful by opening a new notebook and evaluating the following:
+# Install package
+
+Choose File-Install to install the three applications and register them in the documentation center.
+
+![](images/InstallMenuCommand.png)
+
+The following dialog should appear, choose "Application" for type of item, and select the source as the directory from the dropdown. Be sure to choose the internal NounouW directory, which is nested in the git root directory. This is important because Mathematica will try to find either ```NounouW.m``` or ```NounouW/Kernel/init.m``` within its path.
+
+![](images/InstallWindow.png)
+
+![](images/NounouWApplicationDirectory.png)
+
+This command simply copies the application into the standard application directory (```FileNameJoin[{$UserBaseDirectory, "Applications"}]```, which on Windows will be something like ```C:\Users\ktakagaki\AppData\Roaming\Mathematica\Applications```), before registering the application in the Documentation Center. Since it is mainly just a copying to an internal directory, this process will need to be repeated each time the application is updated or a new version is pulled from Github.
+
+# Check installation
+
+You can check that documentation is successfully registered by opening a new notebook, typing "nounouw" (note that the Documentation Center can search case insensitively), clicking on this word, and pressing the ```F1``` key. This should give the a help screen like the following:
+
+![](images/HokahokaWHelpScreen.png)
+
+To test functionality, you can further open a new notebook and evaluate the following:
 
 ![](images/TestNounouWInstallation.png)
 
-
-You can check the installation by running the standard ```toString``` function off of the ```NounouW``` accessor static object, which is loaded as ```NN```:
+Run the standard ```toString``` function off of the ```NounouW``` accessor static object, which is loaded as the Mathematica variable ```NN```:
 `````Mathematica
 In[2]:= NN`toString[]
 
