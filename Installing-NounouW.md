@@ -50,20 +50,6 @@ Download the following packages from github. The recommended way is to clone the
 
 - [ffmpeg-mathematica](http://github.com/ktakagaki/ffmpeg-mathematica): uses ffmpeg to provide better video I/O for Mathematica (faster, more different file formats available). This package should be integrated into HokahokaW at some point. (clone address [https://github.com/ktakagaki/ffmpeg-mathematica.git](https://github.com/ktakagaki/ffmpeg-mathematica.git) )
 
-# ~~Place packages on Mathematica path~~ 
-### This method is now deprecated; follow instructions in next section.
-~~Once you clone the above packages, you need to place them on the Mathematica system path, so that they can be accessed by the Mathematica kernel. For this, you will edit [one of the ```init.m``` files](http://reference.wolfram.com/language/ref/file/init.m.html), as you did in the first section for the JVM.~~    
-
-`````Mathematica
-AppendTo[$Path,"C:\\prog\\_w\\HokahokaW"];
-AppendTo[$Path,"C:\\prog\\_w\\NounouW"];
-AppendTo[$Path,"C:\\prog\\_w\\FFmpeg"];
-`````
-~~These directories should point to the Git root directory as follows:
-(note the backslash escape character ```"\\"```. The package intialization file will, in this case, be found by Mathematica in the location: ```C:\prog\_w\NounouW\NounouW\Kernel\init.m```).~~
-
-![](images/NounouWInstallationDirectory.png)
-
 # Install necessary packages
 
 Choose File-Install to install all three applications on your Mathematica installation, and to register them in the documentation center.
