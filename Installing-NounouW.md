@@ -72,7 +72,7 @@ Choose File-Install to install all three applications on your Mathematica instal
 
 The following dialog should appear. Choose "Application" for type of item, and select the source as the directory from the dropdown. Be sure to choose the internal NounouW directory, which is nested in the git root directory. This is important because Mathematica will try to find either ```NounouW.m``` or ```NounouW/Kernel/init.m``` within its path.
 
-![](images/InstallWindowNouNouW.png)
+![](images/InstallWindow.png)
 
 ![](images/NounouWApplicationDirectory.png)
 
